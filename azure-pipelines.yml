@@ -1,0 +1,79 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  PYTHON_VERSION: '3.10'
+
+stages:
+  - stage: Code_Quality
+    jobs:
+      - job: LintAndSecurityScan
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '$(PYTHON_VERSION)'
+          - script: |
+              pip install flake8 bandit
+              flake8 .
+              bandit -r .
+            displayName: "Run Linting & Security Scan"
+
+  - stage: Unit_Tests
+    jobs:
+      - job: RunUnitTests
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '$(PYTHON_VERSION)'
+          - script: |
+              pip install -r requirements.txt pytest pytest-cov
+              pytest --cov=. --cov-report=xml
+            displayName: "Run Unit Tests"
+
+  - stage: Integration_Tests
+    jobs:
+      - job: RunIntegrationTests
+        steps:
+          - script: |
+              echo "Run mocked Graph API + Cosmos DB integration tests"
+            displayName: "Integration Tests Placeholder"
+
+  - stage: Deploy_Staging
+    dependsOn: Integration_Tests
+    jobs:
+      - job: DeployToStaging
+        steps:
+          - script: |
+              echo "Deploying to Staging Azure Environment..."
+              az deployment group create --resource-group staging-rg --template-file infra/azuredeploy.json
+            displayName: "Deploy to Staging"
+
+  - stage: UAT
+    dependsOn: Deploy_Staging
+    jobs:
+      - job: RunUAT
+        steps:
+          - script: echo "Trigger manual UAT in Teams"
+            displayName: "User Acceptance Testing"
+
+  - stage: Deploy_Production
+    dependsOn: UAT
+    jobs:
+      - job: DeployToProd
+        steps:
+          - script: |
+              echo "Deploying to Production (Blue/Green)..."
+            displayName: "Production Deployment"
+
+  - stage: PostDeploymentMonitoring
+    dependsOn: Deploy_Production
+    jobs:
+      - job: EnableMonitoring
+        steps:
+          - script: echo "Enable App Insights and monitor logs"
+            displayName: "Post-deployment Monitoring"

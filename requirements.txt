@@ -1,0 +1,8 @@
+azure-identity
+azure-cosmos
+azure-search-documents
+msal
+requests
+python-dotenv
+msgraph-sdk
+streamlit
