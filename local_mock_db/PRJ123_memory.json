@@ -1,0 +1,17 @@
+[
+  {
+    "agent_id": "crystal_pm_001",
+    "memory_type": "meeting",
+    "content": {
+      "meeting_summary": "Discussed timeline updates",
+      "action_items": [
+        "Update risk log"
+      ]
+    },
+    "project_id": "PRJ123",
+    "tags": [
+      "meeting",
+      "timeline"
+    ]
+  }
+]

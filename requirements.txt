@@ -1,8 +1,25 @@
-azure-identity
-azure-cosmos
-azure-search-documents
-msal
-requests
-python-dotenv
-msgraph-sdk
-streamlit
+# Core dependencies
+python-dotenv==1.0.1       # For loading .env configs
+requests==2.31.0           # For HTTP calls (Teams webhook, APIs)
+streamlit==1.37.0          # Dashboard UI
+
+# Azure SDKs (used only if you have Azure access)
+azure-identity==1.15.0     # For Azure Active Directory auth
+azure-cosmos==4.6.0        # Cosmos DB client
+azure-search-documents==11.4.0 # Azure Cognitive Search
+msal==1.26.0               # Microsoft Authentication Library for Graph API
+msgraph-sdk==1.0.0         # Microsoft Graph API SDK
+
+# Optional telemetry & monitoring
+opencensus-ext-azure==1.1.9   # Azure App Insights telemetry
+opencensus==0.11.4
+
+# Testing & development
+pytest==8.2.2
+pytest-cov==5.0.0
+black==24.4.2                # Code formatting
+flake8==7.1.1                # Linting
+
+# Fallback local JSON storage doesn't need extra libraries
+plotly==5.15.0              # For visualizations
+# streamlit-plotly-events==0.0.3 # For interactive Plotly charts in
